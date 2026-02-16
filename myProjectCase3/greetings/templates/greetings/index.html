@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приветствие</title>
+    <link rel="stylesheet" href="{% static 'greetings/style.css' %}">
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <h1>Давайте познакомимся</h1>
+            <p>Введите ваше имя, и мы поприветствуем вас.</p>
+        </header>
+
+        <main class="card">
+            {% if greeting_name %}
+                <div class="greeting">Привет, {{ greeting_name }}!</div>
+            {% else %}
+                <div class="greeting muted">Здесь появится ваше имя.</div>
+            {% endif %}
+
+            <form method="post" class="form">
+                {% csrf_token %}
+                <label for="{{ form.name.id_for_label }}">Ваше имя</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <div class="error">{{ form.name.errors|striptags }}</div>
+                {% endif %}
+                <button type="submit" class="btn">Отправить</button>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
